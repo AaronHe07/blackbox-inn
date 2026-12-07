@@ -1,0 +1,7 @@
+{
+  "name": "blackbox-inn",
+  "version": "0.8.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node test/engine.test.js && node test/controls.test.js && node test/world.test.js && node test/i18n.test.js && node test/pairing.test.js && node test/navigation.test.js && node test/interiors.test.js", "serve": "python -m http.server 8000 --bind 127.0.0.1" }
+}

@@ -1,0 +1,54 @@
+第三方模型来源与许可证
+
+Kay Lousberg / KayKit，CC0 1.0
+- Adventurers Character Pack 1.0：Barbarian、Knight、Mage、Rogue、Rogue_Hooded。
+  https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0
+  随附 kaykit-adventurers-LICENSE.txt。保留原网格、骨骼、内嵌贴图和 Idle / Walking_A / Walking_B / Walking_C。
+- Medieval Hexagon Pack 1.0：tree_single_*、trees_A_small、rock_single_*、building_*。
+  https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0
+  随附 kaykit-medieval-hexagon-LICENSE.txt。将原 glTF、BIN、PNG 无损封装成单个 GLB。
+
+Quaternius，CC0 1.0
+- Animated Men Pack：quaternius-man1 至 quaternius-man4。
+  官方授权：https://quaternius.com/packs/animatedmen.html
+  作者镜像：https://poly.pizza/bundle/Animated-Men-Pack-DAC9SDgMQT
+  四个 GLB 来自固定提交的公开镜像 backend/static/players/man1.glb 至 man4.glb：
+  https://github.com/Hisensen/football-match-simulator/tree/e4985b8d12881cce4185b51e0826bf0c38e3e67f/backend/static/players
+  保留原网格、骨骼、材质与待机/步行动作；不包含镜像项目的任何代码。
+- Pine Tree with Snow：quaternius-snow-pine。
+  https://poly.pizza/m/17vQv2X5rh
+
+CC0 1.0：https://creativecommons.org/publicdomain/zero/1.0/
+Three.js r160 加载器与配套工具使用 MIT 许可证，见 ../three-r160-LICENSE.txt。
+
+MakeHuman Community，CC0 1.0（2020 年 9 月明确发布）
+- V5 WinterHead.glb：裁取官方 hm08 基础网格的头部及上颈部，仅保留所需多边形，转换为米制、重算法线并添加本项目顶点色。未打包完整人体、MakeHuman 代码、其他模型或贴图。
+- 官方基础网格（固定提交）：https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/3dobjs/base.obj
+- 官方许可（资产与代码分开）：https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/LICENSE.md#c-the-license-for-the-bundled-assets
+  许可正文：https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/LICENSE.ASSETS.md
+- CC0 发布时版权持有人：Data Collection AB、Joel Palmius、Jonas Hauquier（2020）。
+- 冬装、骨架、待机/步行/交谈动作和 MANAGER 全息终端为本项目程序生成。未采用 Soldier、Xbot、Michelle；Three.js MIT 许可不作为第三方模型的授权依据。
+
+本地 GLB SHA-256
+ 78618235e41d0516e1950a8248c7f7702ece3d154971d0a370a103140274db30  WinterHead.glb
+ d9d804b2703a8d8c11c967bd2bacebcedda6116bb3e0e94bf49b6e03467c09d4  Barbarian.glb
+ aadc8fd5fcbeb24475c65b38a8e638f7f827e5d177282a0a14ebdfba39aa61cd  building_home_A_blue.glb
+ 3bc83821d2220d5054166a09e34f6cf07cc62bc9db071b0a635c5ccd76f844ce  building_home_B_blue.glb
+ d2821e095778c35bdd47ae168024fbc0577683c38efa85227e3b5c7af7cf346e  building_lumbermill_blue.glb
+ 754d849865cc2e745e37b7f5b81f7ecc04ff8bb8ed3dd2b90c7abc02f6a5495b  building_tavern_blue.glb
+ cd8b58a41b7e6055e0de02ceac512a57b52042a99cb46a01c3a08634901b30f3  building_tower_A_blue.glb
+ b9c2512ac56a4431f63521e04e293285577e8fd5f9fee6071779845464e1763b  Knight.glb
+ 09ab15b835ea46ab96d9f6c63ad93d992de1b7643acec0af35324de284a72064  Mage.glb
+ d05e9828e8831d79b3b6a12d8e644be2d6205e48431b4a525d0474760893de09  quaternius-man1.glb
+ 4fed05997ee07ed6aa45eeb768749515d0600f2db51992b24064380cd6eea9f1  quaternius-man2.glb
+ 482dc570b9cbebb32cee2d9ae53edc5ba30c2752d10280e33929bd8065ffd651  quaternius-man3.glb
+ 9df0a16eac8b1daa935f6af301455cad3c518f76960bf46d4487553418e6e5fe  quaternius-man4.glb
+ 939ff2702371903966bcaa8936df3bb87cc69c77af0d05b3d1fe95846934d92f  quaternius-snow-pine.glb
+ 26aee5e322ce8de7724acc19fd83670a971e78a3ae96c500121b3c65ae10b25a  rock_single_A.glb
+ f56e55733c5a31ace33daae35c12c271896499836813cfb7be0ae3735d89ec14  rock_single_C.glb
+ bcaba7a91dbb468dde3a5e865e8961ba833160a85a9947e2bee3fa5af8d00a2a  rock_single_E.glb
+ 6fa39c7288f2367056b7d577cd26426a2ee1f9a30a3e3cc6bc4a7cd1148a5f15  Rogue.glb
+ d127c769bfef4bfc3cdce15e797fa4e5af5bec817a87df1c9bcd6a314dc89116  Rogue_Hooded.glb
+ 2befae74f3a41b99b4b1851e63fbf0a6e6712c9fc150c414583716751e875dfd  tree_single_A.glb
+ 323a245de3212c221b12e4a92a7137bab55394b61aa8d65abda2f1cafae40756  tree_single_B.glb
+ f31c0f72676a4f13020ba78784c6c5fe2f63f2a0ca57d2259f14505aaf75e765  trees_A_small.glb

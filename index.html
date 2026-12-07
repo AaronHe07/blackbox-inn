@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#111a24" />
+  <link rel="icon" href="data:," />
+  <title>Blackbox Inn</title>
+  <link rel="stylesheet" href="style.css?v=8" />
+</head>
+<body>
+  <main id="app">
+    <section id="world" data-i18n-aria="ui.world">
+      <canvas id="scene"></canvas>
+      <div id="roomFade" aria-hidden="true"></div>
+      <div id="locationPins" data-i18n-aria="ui.locations"></div>
+      <header class="hud">
+        <div class="brand"><span class="brand-mark">08</span><div><b data-i18n="ui.game"></b><small data-i18n="ui.brandSub"></small></div></div>
+        <div class="storm"><span class="live-dot"></span><span data-i18n="ui.storm"></span><i></i><b id="timer">30:00</b></div>
+        <nav class="hud-actions"><span id="contradictionProgress" class="hud-progress"></span><button id="wallBtn" data-i18n="ui.wall"></button><button id="journalBtn"><span data-i18n="ui.journal"></span> <b id="clueCount">0</b></button><button id="languageToggle" data-i18n="ui.languageToggle" data-i18n-aria="ui.language" data-i18n-title="ui.language" aria-keyshortcuts="L"></button></nav>
+      </header>
+      <div class="location-label"><small id="locationTier"></small><b id="locationName"></b></div>
+      <section id="questPanel" data-i18n-aria="quest.label"><span class="eyebrow" data-i18n="quest.title"></span><div id="questStage"></div><p id="questHint"></p><div id="questSteps"></div></section>
+      <aside id="minimap" class="minimap" aria-labelledby="minimapTitle">
+        <header><span id="minimapTitle" data-i18n="map.title"></span><button id="minimapToggle" type="button" aria-controls="minimapBoard" aria-expanded="true"><span aria-hidden="true">⤢</span></button></header>
+        <div id="minimapBoard"><svg viewBox="0 0 180 140" aria-hidden="true" focusable="false"></svg><span id="miniPlayer" aria-hidden="true"></span></div>
+        <span id="minimapTooltip" hidden></span>
+        <small id="roomMapNotice" data-i18n="room.map"></small>
+      </aside>
+      <div id="interactionPrompt" role="status"><kbd>F</kbd><span data-i18n="scene.prompt"></span></div>
+      <div id="worldHelp"><kbd>WASD</kbd> <span data-i18n="ui.move"></span><span class="outdoor-help"> · <kbd>Shift</kbd> <span data-i18n="ui.sprint"></span> · <kbd>Q/E</kbd> <span data-i18n="ui.camera"></span></span> · <kbd>F</kbd> <span data-i18n="ui.interact"></span> · <kbd>L</kbd></div>
+      <div id="toast" class="toast" role="status"></div>
+      <div id="journal" class="overlay hidden"></div>
+      <div id="evidenceMode" class="evidence-mode hidden">
+        <div class="evidence-head"><div><span class="eyebrow" data-i18n="wall.eyebrow"></span><h2 data-i18n="ui.wall"></h2></div><div class="evidence-tools"><button id="resolveAll" class="primary" type="button" data-i18n-title="wall.autoHint" aria-keyshortcuts="R"><span data-i18n="wall.auto"></span><kbd>R</kbd></button><button id="closeEvidence" class="icon-button" data-i18n-aria="wall.close">×</button></div></div>
+        <div id="pairingView" class="pairing-view">
+          <section id="pairingPanel" class="pairing-panel"><div class="pairing-head"><b data-i18n="wall.question"></b><span id="pairSlotsLabel"></span></div><p id="pairInstructions"></p><div id="pairClues" class="pair-clues"></div><div id="pairSelection" class="pair-selection"></div><button id="identifyPair" class="primary" data-i18n="wall.match" disabled></button><div id="pairQuiz" class="pair-quiz hidden"></div><p id="pairFeedback" role="status"></p></section>
+          <section id="pairReadings" class="pair-readings" aria-labelledby="readingsTitle"><header><h3 id="readingsTitle" data-i18n="wall.readings"></h3><span id="resolvedCount" role="status"></span></header><div id="readingList" class="reading-list" tabindex="0" data-i18n-aria="wall.readings"></div></section>
+        </div>
+        <section id="chainPanel" class="chain-panel hidden"><b data-i18n="wall.chainTitle"></b><p data-i18n="wall.chainHelp"></p></section>
+        <div id="evidenceCanvasWrap"><canvas id="evidenceCanvas" data-i18n-aria="wall.canvas"></canvas><div id="evidenceHint" class="evidence-hint" data-i18n="wall.hint"></div></div>
+        <div class="evidence-foot"><button id="showPairs" class="secondary" data-i18n="wall.pairs"></button><button id="showChain" class="secondary" data-i18n="wall.chain"></button><span id="linkProgressFooter"></span><span id="linkProgress" class="hidden">0 / 6</span><button id="submitEvidence" class="primary" data-i18n="ui.submit"></button></div>
+      </div>
+      <div id="result" class="result-screen hidden"></div>
+      <section id="introOverlay" class="intro-overlay hidden" data-i18n-aria="intro.label">
+        <div class="intro-copy"><h1 id="introLine"></h1></div>
+        <div class="intro-bottom"><button id="introSkipHold" type="button" class="skip-hold" aria-keyshortcuts="B"><span class="skip-fill" aria-hidden="true"></span><b data-i18n="intro.skip"></b></button><span id="introProgress" aria-hidden="true">01 / 06</span></div>
+      </section>
+      <section id="mainMenu" class="main-menu" aria-labelledby="menuTitle">
+        <div class="menu-card">
+          <div class="menu-folio"><span data-i18n="ui.case"></span><span data-i18n="menu.time"></span></div>
+          <h1 id="menuTitle" data-i18n="ui.game"></h1>
+          <p class="menu-subtitle" data-i18n="menu.subtitle"></p>
+          <div class="menu-language" role="group" data-i18n-aria="menu.language"><span data-i18n="menu.language"></span><button class="secondary" data-lang="zh" data-i18n="menu.chinese" type="button"></button><button class="secondary" data-lang="en" lang="en" type="button">English</button></div>
+          <div class="menu-language menu-difficulty" role="group" data-i18n-aria="menu.difficulty"><span data-i18n="menu.difficulty"></span><button class="secondary" data-difficulty="easy" data-i18n="menu.easy" type="button"></button><button class="secondary" data-difficulty="hard" data-i18n="menu.hard" type="button"></button></div>
+          <p id="demoNotice" class="menu-controls hidden" data-i18n="menu.demo"></p>
+          <button id="startCase" class="primary" data-i18n="menu.start" type="button"></button>
+          <p class="menu-controls" data-i18n="menu.controls"></p>
+        </div>
+      </section>
+      <div class="weather-grain"></div>
+    </section>
+  </main>
+  <template id="bootZh">3D 场景未能启动，请刷新后重试。</template>
+  <template id="bootEn">The 3D scene could not start. Try reloading.</template>
+  <script>
+    window.__bootErrors = [];
+    window.addEventListener('error', event => window.__bootErrors.push(event.message || event.target?.src || 'Script error'));
+    window.addEventListener('unhandledrejection', event => window.__bootErrors.push(String(event.reason?.message || event.reason || 'Module error')));
+    window.addEventListener('load', () => setTimeout(() => {
+      if (!window.__gameReady && !document.querySelector('.boot-error')) {
+        let english = document.documentElement.lang === 'en';
+        try { english ||= localStorage.getItem('blackbox-inn.language') === 'en'; } catch {}
+        const message = document.createElement('div');
+        message.className = 'boot-error';
+        message.setAttribute('role', 'alert');
+        message.textContent = document.querySelector(english ? '#bootEn' : '#bootZh').content.textContent;
+        document.body.append(message);
+      }
+    }, 3500));
+  </script>
+  <script type="module" src="src/mainV3.js?v=8"></script>
+</body>
+</html>

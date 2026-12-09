@@ -1,6 +1,9 @@
 export const zh = {
   'menu.difficulty': '配对难度', 'menu.easy': '简单', 'menu.hard': '困难',
   'menu.demo': '课程演示 · 调查线索已预置，终端未解锁。',
+  'menu.allCluesGroup': '开局预置', 'menu.allCluesLabel': '线索',
+  'menu.allClues': '全线索开局',
+  'menu.allCluesHint': '只预置线索，不自动配对。点自动核对才会配对。',
   'wall.auto': '自动核对全部', 'wall.autoHint': '自动核对当前可解的矛盾（R）',
   'wall.easyHint': '先选一张线索；如果有搭档，系统会高亮并自动配对。',
   'wall.hardHint': '手动选两张线索再核对；配对成立后回答问题。',
@@ -25,6 +28,9 @@ export const zh = {
 export const en = {
   'menu.difficulty': 'Pairing difficulty', 'menu.easy': 'Easy', 'menu.hard': 'Hard',
   'menu.demo': 'Course demo · Investigation clues are preloaded; the terminal is still locked.',
+  'menu.allCluesGroup': 'Start preset', 'menu.allCluesLabel': 'Clues',
+  'menu.allClues': 'All clues at start',
+  'menu.allCluesHint': 'Clues only. Use AUTO-RESOLVE to check contradictions.',
   'wall.auto': 'AUTO-RESOLVE ALL', 'wall.autoHint': 'Resolve every currently available contradiction (R)',
   'wall.easyHint': 'Select one clue. The wall highlights its match and pairs them for you.',
   'wall.hardHint': 'Choose two clues, compare them, then explain what the contradiction means.',

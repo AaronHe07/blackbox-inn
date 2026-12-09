@@ -1,6 +1,6 @@
 import { CONFIG } from './data/config.js';
 import { CHARACTERS } from './data/case.js';
-import { createState, addClue, askTopic, dialogueStatus, debunkFake, managerTerminalUnlocked, determineEnding } from './engine.js';
+import { createState, addClue, preloadAllClues, askTopic, dialogueStatus, debunkFake, managerTerminalUnlocked, determineEnding } from './engine.js';
 import { candidateClues, checkPair, resolveAll, submitPairAnswer } from './pairing.js?v=6';
 import { readDifficulty, saveDifficulty } from './settings.js?v=6';
 import { LodgeScene } from './sceneV3.js?v=8';
@@ -20,6 +20,7 @@ const localized = ({ key, params }) => t(key, resolve(params));
 let scene, wall, intro, timerHandle, toastHandle, toastMessage, activePanel, ending, pairFeedback, pendingQuiz, selectedPair = [];
 let currentSite = CONFIG.locations.find(site => site.id === 'dock'), started = false;
 let difficulty = readDifficulty(), caseLaunched = false;
+let allCluesAtStart = false;
 const demo = new URLSearchParams(location.search).get('demo') === '1';
 window.__managerUnlocked = false; window.__blackout = false;
 
@@ -289,6 +290,7 @@ function localize() {
   localizeStatic();
   for (const button of document.querySelectorAll('[data-lang]')) button.setAttribute('aria-pressed', button.dataset.lang === getLanguage());
   for (const button of document.querySelectorAll('[data-difficulty]')) button.setAttribute('aria-pressed', button.dataset.difficulty === difficulty);
+  updateAllCluesControl();
   updateCounts(); showLocation(); updatePairing(); updateReadings(); updateLinkCount();
   scene?.localize(); intro?.localize(); renderPanel(); renderEnding();
   if (toastMessage) toast.textContent = localized(toastMessage);
@@ -304,12 +306,21 @@ intro = new OpeningSequence($('#introOverlay'), {
   onPrepare: () => scene.setRendering(true),
   onStart: () => {
     startWind(); state.startedAt = Date.now(); started = true; state.visited.add('dock');
-    if (demo) for (const clue of CONFIG.clues) if (clue.id !== 'E6') addClue(state, clue.id);
+    if (allCluesAtStart) preloadAllClues(state);
+    else if (demo) for (const clue of CONFIG.clues) if (clue.id !== 'E6') addClue(state, clue.id);
     $('#world').classList.remove('world-hud-inactive'); $('#world').classList.add('case-active');
     syncWorld(); tick(); timerHandle = setInterval(tick, 1000); updateCounts();
   },
 });
-$('#demoNotice').classList.toggle('hidden', !demo);
+function updateAllCluesControl() {
+  $('#allCluesBtn').setAttribute('aria-pressed', String(allCluesAtStart));
+  $('#demoNotice').classList.toggle('hidden', !demo || allCluesAtStart);
+}
+$('#allCluesBtn').onclick = () => {
+  if (caseLaunched) return;
+  allCluesAtStart = !allCluesAtStart;
+  updateAllCluesControl();
+};
 $('#startCase').onclick = () => { caseLaunched = true; scene.setRendering(false); $('#mainMenu').classList.add('hidden'); intro.show(); };
 for (const button of document.querySelectorAll('[data-difficulty]')) button.onclick = () => {
   if (caseLaunched || !saveDifficulty(button.dataset.difficulty)) return;

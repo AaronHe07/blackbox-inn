@@ -42,6 +42,11 @@ export function addClue(state,id) {
   const added=!state.clues.has(id);state.clues.add(id);return {added};
 }
 
+export function preloadAllClues(state) {
+  for (const clue of CONFIG.clues) addClue(state, clue.id);
+  return state.clues.size;
+}
+
 export function inspectContradiction(state,first,second) {
   if(!first||!second||first===second)return pairFailure('pair.different');
   if(!state.clues.has(first)||!state.clues.has(second))return pairFailure('pair.uncollected');

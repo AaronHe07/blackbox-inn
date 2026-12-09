@@ -1,12 +1,23 @@
 import assert from 'node:assert/strict';
 import { CONFIG } from '../src/data/config.js';
 import { CHARACTERS,ROOM_CLUES } from '../src/data/case.js';
-import { addClue,addCountermeasure,askTopic,createState,debunkFake,determineEnding,dialogueStatus,evidenceChainValid,identifyContradiction,managerTerminalUnlocked } from '../src/engine.js';
+import { addClue,addCountermeasure,askTopic,createState,debunkFake,determineEnding,dialogueStatus,evidenceChainValid,identifyContradiction,managerTerminalUnlocked,preloadAllClues } from '../src/engine.js';
 import { DIALOGUE_TREES } from '../src/data/dialogueTrees.js';
 
 let passed=0;const test=(name,fn)=>{fn();passed++;console.log(`✓ ${name}`);};
 const add=(s,...ids)=>ids.forEach(id=>addClue(s,id));
 const full=()=>{const s=createState(1000);add(s,...CONFIG.clues.map(c=>c.id));for(const c of CONFIG.contradictions){const r=identifyContradiction(s,c.a,c.b);assert.equal(r.ok,true);}for(const e of CONFIG.evidence)s.links.add(e.id);s.managerLogRead=true;s.fake.add('F1');s.debunked.add('F1');return s;};
+
+test('全线索预置包含全部 29 条线索（含 E6），且不改变其他案件状态', () => {
+  const s = createState(1000);
+  const expected = createState(1000);
+  expected.clues = new Set(CONFIG.clues.map(clue => clue.id));
+  assert.equal(preloadAllClues(s), 29);
+  assert.equal(s.clues.has('E6'), true);
+  assert.equal(managerTerminalUnlocked(s), false);
+  assert.equal(preloadAllClues(s), 29);
+  assert.deepEqual(s, expected);
+});
 
 test('第一次取得线索后可以配对矛盾',()=>{const s=createState();add(s,'C_ash_alibi','C_doorlog');assert.equal(s.solved.size,0);assert.equal(identifyContradiction(s,'C_ash_alibi','C_doorlog').ok,true);});
 test('八组矛盾均可在推理墙配对',()=>{const s=createState();add(s,...CONFIG.clues.map(c=>c.id));for(const c of CONFIG.contradictions)assert.equal(identifyContradiction(s,c.b,c.a).ok,true);assert.equal(s.solved.size,8);});
